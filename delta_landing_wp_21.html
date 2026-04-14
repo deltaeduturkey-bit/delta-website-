@@ -1,0 +1,541 @@
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+
+<style>
+:root{--navy:#1c174a;--navy-mid:#25205e;--navy-light:#332b7a;--orange:#ff7626;--orange-light:#ff9248;--orange-glow:rgba(255,118,38,0.15);--white:#ffffff;--off-white:#f5f5fb;--gray-light:#ecedf5;--gray-text:#5a5a82;--dark:#110e35;--radius:18px;--radius-sm:10px;--shadow-blue:0 8px 32px rgba(28,23,74,0.2);--shadow-orange:0 8px 28px rgba(255,118,38,0.4);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Cairo','Tajawal',sans-serif;background:var(--white);color:var(--dark);line-height:1.7;overflow-x:hidden;direction:rtl;}
+a{text-decoration:none;}
+nav{position:fixed;top:0;width:100%;z-index:999;background:rgba(17,14,53,0.96);backdrop-filter:blur(14px);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;box-shadow:0 2px 24px rgba(0,0,0,0.35);border-bottom:1px solid rgba(255,118,38,0.15);}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo img{height:40px;width:auto;object-fit:contain;}
+.nav-logo-text{font-weight:900;font-size:1.15rem;color:white;white-space:nowrap;}
+.nav-logo-text span{color:var(--orange);}
+.nav-actions{display:flex;align-items:center;gap:10px;}
+.nav-lang-btn{background:transparent;border:2px solid rgba(255,255,255,0.5);color:white;padding:6px 14px;border-radius:20px;font-family:'Cairo',sans-serif;font-weight:700;font-size:0.85rem;text-decoration:none;display:flex;align-items:center;gap:6px;transition:all 0.3s;}
+.nav-lang-btn:hover{border-color:var(--orange);color:var(--orange);}
+.nav-btn{background:var(--orange);color:white;border:none;border-radius:25px;padding:9px 22px;font-family:'Cairo',sans-serif;font-weight:700;font-size:0.9rem;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all 0.3s;white-space:nowrap;}
+.nav-btn:hover{background:var(--orange-light);transform:scale(1.05);}
+#hero{min-height:100vh;background:linear-gradient(135deg,rgba(17,14,53,0.97) 0%,rgba(28,23,74,0.92) 55%,rgba(255,118,38,0.18) 100%),url('https://deltaeduturkey.com/wp-content/uploads/2026/04/01_Kapak-019857a4-81f7-4cab-815c-8429d99f3861-b6a03d32-a423-4e0a-8801-dcba354fef52-2048x1365-1.jpg') center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:130px 5% 60px;position:relative;overflow:hidden;}
+#hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(255,118,38,0.1) 0%,transparent 55%),radial-gradient(ellipse at 85% 20%,rgba(51,43,122,0.25) 0%,transparent 50%);pointer-events:none;}
+.hero-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.particle{position:absolute;border-radius:50%;background:rgba(255,118,38,0.25);animation:floatP linear infinite;}
+.particle:nth-child(1){width:10px;height:10px;right:10%;animation-duration:10s;animation-delay:0s;}
+.particle:nth-child(2){width:6px;height:6px;right:25%;animation-duration:14s;animation-delay:2s;}
+.particle:nth-child(3){width:14px;height:14px;right:40%;animation-duration:9s;animation-delay:4s;}
+.particle:nth-child(4){width:8px;height:8px;right:55%;animation-duration:12s;animation-delay:1s;}
+.particle:nth-child(5){width:12px;height:12px;right:70%;animation-duration:11s;animation-delay:3s;}
+.particle:nth-child(6){width:5px;height:5px;right:85%;animation-duration:15s;animation-delay:5s;}
+.particle:nth-child(7){width:9px;height:9px;right:15%;animation-duration:8s;animation-delay:6s;}
+.particle:nth-child(8){width:7px;height:7px;right:60%;animation-duration:13s;animation-delay:2s;}
+.particle:nth-child(9){width:11px;height:11px;right:35%;animation-duration:10s;animation-delay:7s;}
+.particle:nth-child(10){width:6px;height:6px;right:80%;animation-duration:16s;animation-delay:1s;}
+.particle:nth-child(11){width:13px;height:13px;right:5%;animation-duration:11s;animation-delay:4s;}
+.particle:nth-child(12){width:8px;height:8px;right:50%;animation-duration:9s;animation-delay:8s;}
+.particle:nth-child(13){width:10px;height:10px;right:90%;animation-duration:14s;animation-delay:3s;}
+.particle:nth-child(14){width:5px;height:5px;right:45%;animation-duration:12s;animation-delay:6s;}
+@keyframes floatP{0%{transform:translateY(100vh) scale(0);opacity:0;}10%{opacity:1;}90%{opacity:0.5;}100%{transform:translateY(-10vh) scale(1.2);opacity:0;}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,118,38,0.18);border:1px solid rgba(255,118,38,0.5);color:#ffb07a;padding:7px 20px;border-radius:30px;font-size:0.88rem;font-weight:700;margin-bottom:26px;backdrop-filter:blur(8px);}
+.hero-badge i{color:var(--orange);}
+.hero-title{font-size:clamp(2.2rem,5.5vw,4rem);font-weight:900;color:white;line-height:1.2;margin-bottom:18px;text-shadow:0 2px 30px rgba(0,0,0,0.5);}
+.hero-title span{color:var(--orange);}
+.hero-subtitle{font-size:clamp(1rem,2.3vw,1.25rem);color:rgba(255,255,255,0.82);max-width:660px;margin:0 auto 20px;font-weight:400;}
+.lead-form-wrap{background:rgba(17,14,53,0.75);border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(20px);border-radius:20px;padding:32px 36px;max-width:580px;width:100%;margin:10px auto 0;box-shadow:0 20px 60px rgba(0,0,0,0.5);}
+.lead-form-title{color:white;font-size:1.2rem;font-weight:800;margin-bottom:6px;text-align:center;}
+.lead-form-sub{color:rgba(255,255,255,0.65);font-size:0.85rem;text-align:center;margin-bottom:22px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group label{color:rgba(255,255,255,0.9);font-size:0.85rem;font-weight:700;}
+.form-group input{background:white!important;border:1.5px solid rgba(28,23,74,0.15)!important;border-radius:10px;padding:11px 14px;color:#1c174a!important;font-family:'Cairo',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.3s;width:100%;}
+.form-group input::placeholder{color:rgba(28,23,74,0.35)!important;}
+.form-group input:focus{border-color:var(--orange)!important;}
+.btn-submit{width:100%!important;background:linear-gradient(135deg,#ff7626,#e55f10)!important;color:white!important;border:none!important;border-radius:12px!important;padding:14px!important;font-family:'Cairo',sans-serif;font-weight:800!important;font-size:1.05rem!important;cursor:pointer!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;transition:all 0.3s!important;box-shadow:0 8px 28px rgba(255,118,38,0.4)!important;margin-top:4px!important;}
+.btn-submit:hover{transform:translateY(-2px)!important;box-shadow:0 14px 36px rgba(255,118,38,0.5)!important;}
+#trust{background:var(--navy);padding:24px 5%;border-bottom:1px solid rgba(255,255,255,0.06);}
+.trust-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.75);font-size:0.9rem;font-weight:600;}
+.trust-item i{color:var(--orange);font-size:1.1rem;}
+.trust-divider{width:1px;height:28px;background:rgba(255,255,255,0.12);}
+section{padding:90px 5%;}
+.section-tag{display:inline-block;background:var(--orange-glow);color:var(--orange);padding:5px 16px;border-radius:20px;font-size:0.8rem;font-weight:700;letter-spacing:0.5px;margin-bottom:12px;border:1px solid rgba(255,118,38,0.25);}
+.section-title{font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:900;color:var(--navy);line-height:1.3;margin-bottom:14px;}
+.section-title span{color:var(--orange);}
+.section-sub{font-size:1rem;color:var(--gray-text);max-width:600px;}
+.text-center{text-align:center;}
+.text-center .section-sub{margin:0 auto 50px;}
+#stats{background:var(--navy);padding:50px 5%;}
+.stats-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
+.stat-box{position:relative;}
+.stat-box::after{content:'';position:absolute;top:15%;left:0;height:70%;width:1px;background:rgba(255,255,255,0.1);}
+.stat-box:first-child::after{display:none;}
+.stat-number{font-size:2.4rem;font-weight:900;color:var(--orange);display:block;line-height:1;margin-bottom:6px;}
+.stat-label{font-size:0.88rem;color:rgba(255,255,255,0.65);}
+#universities{background:white;}
+.uni-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:26px;max-width:1200px;margin:0 auto;}
+.uni-card{background:white;border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 24px rgba(28,23,74,0.09);border:1px solid rgba(28,23,74,0.07);transition:all 0.35s;display:flex;flex-direction:column;}
+.uni-card:hover{transform:translateY(-7px);box-shadow:0 16px 48px rgba(28,23,74,0.15);border-color:rgba(255,118,38,0.3);}
+.uni-card-body{padding:20px 22px;flex:1;}
+.uni-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;}
+.uni-tag{background:var(--off-white);color:var(--navy);padding:4px 11px;border-radius:20px;font-size:0.75rem;font-weight:600;border:1px solid rgba(28,23,74,0.08);}
+.uni-tag.medical{background:rgba(255,118,38,0.1);color:var(--orange);border-color:rgba(255,118,38,0.2);}
+.uni-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.uni-btn{padding:10px 0;border-radius:10px;font-family:'Cairo',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.3s;text-decoration:none;}
+.uni-btn-details{background:var(--off-white);color:var(--navy);border:1.5px solid rgba(28,23,74,0.12);}
+.uni-btn-details:hover{background:var(--gray-light);border-color:var(--navy);}
+.uni-btn-register{background:var(--orange);color:white;box-shadow:0 4px 14px rgba(255,118,38,0.3);}
+.uni-btn-register:hover{background:var(--orange-light);transform:translateY(-2px);}
+#steps{background:var(--navy);}
+#steps .section-title{color:white;}
+#steps .section-sub{color:rgba(255,255,255,0.65);}
+#steps .section-tag{background:rgba(255,118,38,0.18);}
+.steps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;max-width:1100px;margin:0 auto;position:relative;}
+.steps-grid::before{content:'';position:absolute;top:38px;right:10%;left:10%;height:2px;background:linear-gradient(to left,transparent,var(--orange),transparent);z-index:0;}
+.step-item{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px;position:relative;z-index:1;}
+.step-circle{width:76px;height:76px;border-radius:50%;background:var(--navy-mid);border:3px solid var(--orange);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--orange);margin-bottom:20px;box-shadow:0 0 0 8px rgba(255,118,38,0.1);position:relative;}
+.step-num{position:absolute;top:-8px;right:50%;transform:translateX(50%);background:var(--orange);color:white;width:22px;height:22px;border-radius:50%;font-size:0.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;}
+.step-item h3{color:white;font-weight:800;font-size:1rem;margin-bottom:8px;}
+.step-item p{color:rgba(255,255,255,0.65);font-size:0.85rem;line-height:1.7;}
+@media(max-width:700px){.steps-grid{display:flex!important;flex-direction:column!important;gap:14px!important;}.steps-grid::before{display:none!important;}.step-item{flex-direction:row!important;text-align:right!important;align-items:center!important;padding:16px!important;gap:16px!important;background:rgba(255,255,255,0.07)!important;border:1px solid rgba(255,118,38,0.3)!important;border-radius:14px!important;}.step-circle{min-width:54px!important;width:54px!important;height:54px!important;font-size:1.1rem!important;margin-bottom:0!important;flex-shrink:0!important;}.step-item h3{text-align:right!important;font-size:0.95rem!important;margin-bottom:4px!important;}.step-item p{text-align:right!important;font-size:0.82rem!important;margin:0!important;}.step-item div.step-content{flex:1;}}
+#why{background:var(--off-white);}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;max-width:1200px;margin:0 auto;}
+.why-card{background:white;border-radius:var(--radius);padding:30px 26px;box-shadow:0 4px 20px rgba(28,23,74,0.07);border:1px solid rgba(28,23,74,0.06);transition:all 0.35s;position:relative;overflow:hidden;}
+.why-card::after{content:'';position:absolute;bottom:0;right:0;left:0;height:3px;background:var(--orange);transform:scaleX(0);transform-origin:right;transition:transform 0.35s;}
+.why-card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(28,23,74,0.13);}
+.why-card:hover::after{transform:scaleX(1);}
+.why-icon{width:56px;height:56px;background:var(--orange-glow);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--orange);margin-bottom:16px;transition:all 0.3s;}
+.why-card:hover .why-icon{background:var(--orange);color:white;}
+.why-card h3{font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:8px;}
+.why-card p{font-size:0.88rem;color:var(--gray-text);line-height:1.7;}
+#faq{background:var(--navy);}
+#faq .section-title{color:white;}
+#faq .section-title span{color:var(--orange);}
+#faq .section-sub{color:rgba(255,255,255,0.65);}
+#faq .section-tag{background:rgba(255,118,38,0.18);}
+.faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;max-width:1100px;margin:0 auto;}
+.faq-card{background:rgba(255,255,255,0.06);border-radius:var(--radius);padding:28px 26px;border:1px solid rgba(255,255,255,0.1);border-top:4px solid var(--orange);transition:all 0.3s;}
+.faq-card:hover{background:rgba(255,255,255,0.1);transform:translateY(-4px);}
+.faq-q{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+.faq-icon{width:36px;height:36px;min-width:36px;background:rgba(255,118,38,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:1rem;}
+.faq-q h3{font-size:1rem;font-weight:800;color:white;line-height:1.4;margin:0;padding:0;}
+.faq-a{color:rgba(255,255,255,0.7);font-size:0.9rem;line-height:1.8;padding-right:48px;}
+#cta{background:linear-gradient(135deg,var(--orange) 0%,#c44f0a 100%);text-align:center;padding:90px 5%;position:relative;overflow:hidden;}
+#cta::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;pointer-events:none;}
+#cta h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;color:white;margin-bottom:14px;position:relative;}
+#cta p{color:rgba(255,255,255,0.88);font-size:1.05rem;max-width:580px;margin:0 auto 36px;position:relative;}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;}
+.btn-white{background:white;color:var(--orange);padding:15px 36px;border-radius:50px;font-weight:800;font-size:1.05rem;display:inline-flex;align-items:center;gap:10px;box-shadow:0 6px 24px rgba(0,0,0,0.2);transition:all 0.3s;font-family:'Cairo',sans-serif;}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.25);}
+.btn-outline-white{background:transparent;color:white;padding:14px 32px;border-radius:50px;font-weight:600;font-size:1rem;display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,0.7);transition:all 0.3s;font-family:'Cairo',sans-serif;}
+.btn-outline-white:hover{background:rgba(255,255,255,0.12);border-color:white;transform:translateY(-3px);}
+footer{background:var(--dark);color:rgba(255,255,255,0.75);padding:60px 5% 30px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:50px;max-width:1200px;margin:0 auto 40px;}
+.footer-brand p{font-size:0.9rem;color:rgba(255,255,255,0.55);margin:14px 0 22px;line-height:1.8;}
+.footer-logo{display:flex;align-items:center;gap:12px;}
+.footer-logo img{height:44px;width:auto;object-fit:contain;}
+.footer-logo-text{font-weight:900;color:white;font-size:1.1rem;}
+.footer-logo-text span{color:var(--orange);}
+.footer-social{display:flex;gap:10px;}
+.social-link{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.08);color:white;display:flex;align-items:center;justify-content:center;font-size:0.9rem;transition:all 0.3s;}
+.social-link:hover{background:var(--orange);transform:translateY(-2px);}
+.footer-col h4{color:white;font-weight:800;font-size:1rem;margin-bottom:18px;}
+.footer-links{list-style:none;}
+.footer-links li{margin-bottom:10px;}
+.footer-links a{color:rgba(255,255,255,0.55);font-size:0.88rem;transition:color 0.3s;}
+.footer-links a:hover{color:var(--orange);}
+.footer-contact{display:flex;flex-direction:column;gap:12px;}
+.contact-item{display:flex;align-items:center;gap:10px;font-size:0.88rem;}
+.contact-item i{color:var(--orange);width:18px;}
+.contact-item a{color:rgba(255,255,255,0.65);transition:color 0.3s;}
+.contact-item a:hover{color:var(--orange);}
+.footer-divider{border-color:rgba(255,255,255,0.08);margin:0 auto 24px;max-width:1200px;}
+.footer-bottom{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:0.82rem;color:rgba(255,255,255,0.35);}
+.footer-bottom a{color:var(--orange);}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:1;transform:translateY(0);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;}.stats-inner{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){nav{padding:0 4%;height:64px;}.nav-logo img{height:34px;}.nav-logo-text{font-size:1rem;}.nav-btn span{display:none;}section{padding:60px 4%;}.form-row{grid-template-columns:1fr;}.lead-form-wrap{padding:24px 20px;}.stats-inner{grid-template-columns:repeat(2,1fr);}.footer-grid{grid-template-columns:1fr;gap:32px;}.footer-bottom{flex-direction:column;text-align:center;}.uni-grid{grid-template-columns:1fr;}.trust-divider{display:none;}.trust-inner{gap:16px;}}
+#delta-page,#delta-page *{box-sizing:border-box;}
+#delta-page a{text-decoration:none!important;}
+#delta-page section{padding:90px 5%!important;max-width:100%!important;margin:0!important;display:block!important;visibility:visible!important;opacity:1!important;}
+#delta-page #hero{min-height:100vh!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:130px 5% 60px!important;}
+#delta-page #stats{padding:50px 5%!important;}
+#delta-page #trust{padding:24px 5%!important;}
+</style>
+
+<div id="delta-page">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="https://deltaeduturkey.com/wp-content/uploads/2026/04/delta-logo.webp" alt="دلتا التعليمية" style="height:42px;width:auto;object-fit:contain;">
+    <div class="nav-logo-text">دلتا <span>التعليمية</span></div>
+  </div>
+  <div class="nav-actions">
+    <a href="/study-in-turkey/" class="nav-lang-btn">🌐 EN</a>
+    <a href="https://wa.me/905451572433" class="nav-btn" target="_blank" rel="noopener">
+      <i class="fab fa-whatsapp"></i> <span>تواصل معنا</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-particles">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+  </div>
+  <div class="hero-badge"><i class="fas fa-star"></i> وكيل معتمد للجامعات التركية الخاصة · موسم 2026-2027</div>
+  <h1 class="hero-title">ابدأ مستقبلك الأكاديمي<br>في <span>أفضل جامعات تركيا</span></h1>
+  <div class="lead-form-wrap">
+    <div class="lead-form-title">🎓 سجّل الآن — الاستشارة مجانية</div>
+    <div class="lead-form-sub">أرسل بياناتك وسيتواصل معك مستشارنا خلال دقائق</div>
+    <div class="form-row">
+      <div class="form-group"><label>الاسم الكامل</label><input type="text" id="f-name" placeholder="محمد أحمد"></div>
+      <div class="form-group"><label>التخصص المطلوب</label><input type="text" id="f-major" placeholder="مثال: طب بشري"></div>
+    </div>
+    <button class="btn-submit" id="wa-submit-btn" type="button" onclick="sendToWhatsApp(); return false;">
+      <i class="fab fa-whatsapp"></i> أرسل طلبي عبر واتساب الآن
+    </button>
+  </div>
+  <p class="hero-subtitle" style="margin-top:22px;font-size:0.95rem;color:rgba(255,255,255,0.6);">
+    دلتا التعليمية — شريكك الموثوق للقبول في الجامعات التركية الخاصة. نرافقك من اختيار التخصص حتى وصولك إلى إسطنبول
+  </p>
+</section>
+
+<!-- TRUST BAR -->
+<div id="trust">
+  <div class="trust-inner">
+    <div class="trust-item"><i class="fas fa-shield-alt"></i> وكيل معتمد رسمياً</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><i class="fas fa-university"></i> +40 جامعة تركية خاصة</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><i class="fas fa-headset"></i> دعم عربي متواصل</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><i class="fas fa-hand-holding-usd"></i> استشارة مجانية 100%</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><i class="fas fa-clock"></i> رد خلال دقائق</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-inner">
+    <div class="stat-box reveal"><span class="stat-number">+1500</span><span class="stat-label">طالب سجّلنا معهم</span></div>
+    <div class="stat-box reveal"><span class="stat-number">+40</span><span class="stat-label">جامعة تركية خاصة</span></div>
+    <div class="stat-box reveal"><span class="stat-number">+15</span><span class="stat-label">دولة عربية نخدمها</span></div>
+    <div class="stat-box reveal"><span class="stat-number">%100</span><span class="stat-label">نسبة القبول لعملائنا</span></div>
+  </div>
+</section>
+
+<!-- UNIVERSITIES -->
+<section id="universities">
+  <div class="text-center reveal" style="margin-bottom:50px;">
+    <div class="section-tag">الجامعات</div>
+    <h2 class="section-title">اختر جامعتك من <span>أفضل الجامعات التركية</span></h2>
+    <p class="section-sub">جميع الجامعات خاصة ومعتمدة دولياً وشهاداتها معترف بها في الدول العربية</p>
+  </div>
+  <div class="uni-grid">
+
+    <div class="uni-card reveal">
+      <div style="background:linear-gradient(135deg,#1c174a 0%,#25205e 100%);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:190px;">
+        <div style="width:110px;height:110px;background:white;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:8px;box-shadow:0 4px 16px rgba(0,0,0,0.2);overflow:hidden;flex-shrink:0;">
+          <img src="https://deltaeduturkey.com/wp-content/uploads/2024/04/28.png" alt="ميديبول" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;">
+        </div>
+        <p style="color:white;font-weight:800;font-size:1rem;text-align:center;margin:0;padding:0;font-family:'Cairo',sans-serif;">جامعة إسطنبول ميديبول</p>
+        <p style="color:rgba(255,255,255,0.65);font-size:0.8rem;margin:0;padding:0;font-family:'Cairo',sans-serif;"><i class="fas fa-map-marker-alt" style="color:#ff7626;"></i> إسطنبول</p>
+      </div>
+      <div class="uni-card-body">
+        <div class="uni-tags"><span class="uni-tag medical">طب بشري</span><span class="uni-tag medical">طب أسنان</span><span class="uni-tag">صيدلة</span><span class="uni-tag">هندسة</span></div>
+        <div class="uni-btns">
+          <a href="https://deltaeduturkey.com/medipol/" class="uni-btn uni-btn-details" target="_blank"><i class="fas fa-info-circle"></i> التفاصيل</a>
+          <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20التسجيل%20في%20جامعة%20إسطنبول%20ميديبول" class="uni-btn uni-btn-register" target="_blank"><i class="fab fa-whatsapp"></i> سجّل الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="uni-card reveal">
+      <div style="background:linear-gradient(135deg,#1c174a 0%,#25205e 100%);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:190px;">
+        <div style="width:110px;height:110px;background:white;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:8px;box-shadow:0 4px 16px rgba(0,0,0,0.2);overflow:hidden;flex-shrink:0;">
+          <img src="https://deltaeduturkey.com/wp-content/uploads/2024/04/27.png" alt="بهشه شهير" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;">
+        </div>
+        <p style="color:white;font-weight:800;font-size:1rem;text-align:center;margin:0;padding:0;font-family:'Cairo',sans-serif;">جامعة بهشه شهير</p>
+        <p style="color:rgba(255,255,255,0.65);font-size:0.8rem;margin:0;padding:0;font-family:'Cairo',sans-serif;"><i class="fas fa-map-marker-alt" style="color:#ff7626;"></i> إسطنبول</p>
+      </div>
+      <div class="uni-card-body">
+        <div class="uni-tags"><span class="uni-tag">إدارة أعمال</span><span class="uni-tag">هندسة</span><span class="uni-tag">قانون</span><span class="uni-tag">فنون</span></div>
+        <div class="uni-btns">
+          <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20الاستفسار%20عن%20جامعة%20بهشه%20شهير" class="uni-btn uni-btn-details" target="_blank"><i class="fas fa-info-circle"></i> التفاصيل</a>
+          <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20التسجيل%20في%20جامعة%20بهشه%20شهير" class="uni-btn uni-btn-register" target="_blank"><i class="fab fa-whatsapp"></i> سجّل الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="uni-card reveal">
+      <div style="background:linear-gradient(135deg,#1c174a 0%,#25205e 100%);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:190px;">
+        <div style="width:110px;height:110px;background:white;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:8px;box-shadow:0 4px 16px rgba(0,0,0,0.2);overflow:hidden;flex-shrink:0;">
+          <img src="https://deltaeduturkey.com/wp-content/uploads/2024/04/25.png" alt="البيروني" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;">
+        </div>
+        <p style="color:white;font-weight:800;font-size:1rem;text-align:center;margin:0;padding:0;font-family:'Cairo',sans-serif;">جامعة البيروني</p>
+        <p style="color:rgba(255,255,255,0.65);font-size:0.8rem;margin:0;padding:0;font-family:'Cairo',sans-serif;"><i class="fas fa-map-marker-alt" style="color:#ff7626;"></i> إسطنبول</p>
+      </div>
+      <div class="uni-card-body">
+        <div class="uni-tags"><span class="uni-tag medical">طب أسنان</span><span class="uni-tag medical">صيدلة</span><span class="uni-tag">تمريض</span><span class="uni-tag">علاج طبيعي</span></div>
+        <div class="uni-btns">
+          <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20الاستفسار%20عن%20جامعة%20البيروني" class="uni-btn uni-btn-details" target="_blank"><i class="fas fa-info-circle"></i> التفاصيل</a>
+          <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20التسجيل%20في%20جامعة%20البيروني" class="uni-btn uni-btn-register" target="_blank"><i class="fab fa-whatsapp"></i> سجّل الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="uni-card reveal">
+      <div style="background:linear-gradient(135deg,#1c174a 0%,#25205e 100%);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:190px;">
+        <div style="width:110px;height:110px;background:white;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:8px;box-shadow:0 4px 16px rgba(0,0,0,0.2);overflow:hidden;flex-shrink:0;">
+          <img src="https://deltaeduturkey.com/wp-content/uploads/2024/04/26.svg" alt="استينيا" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;">
+        </div>
+        <p style="color:white;font-weight:800;font-size:1rem;text-align:center;margin:0;padding:0;font-family:'Cairo',sans-serif;">جامعة استينيا</p>
+        <p style="color:rgba(255,255,255,0.65);font-size:0.8rem;margin:0;padding:0;font-family:'Cairo',sans-serif;"><i class="fas fa-map-marker-alt" style="color:#ff7626;"></i> إسطنبول</p>
+      </div>
+      <div class="uni-card-body">
+        <div class="uni-tags"><span class="uni-tag medical">طب بشري</span><span class="uni-tag medical">طب أسنان</span><span class="uni-tag">صيدلة</span><span class="uni-tag">هندسة</span></div>
+        <div class="uni-btns">
+          <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20الاستفسار%20عن%20جامعة%20استينيا" class="uni-btn uni-btn-details" target="_blank"><i class="fas fa-info-circle"></i> التفاصيل</a>
+          <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20التسجيل%20في%20جامعة%20استينيا" class="uni-btn uni-btn-register" target="_blank"><i class="fab fa-whatsapp"></i> سجّل الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="uni-card reveal">
+      <div style="background:linear-gradient(135deg,#1c174a 0%,#25205e 100%);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:190px;">
+        <div style="width:110px;height:110px;background:white;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:8px;box-shadow:0 4px 16px rgba(0,0,0,0.2);overflow:hidden;flex-shrink:0;">
+          <img src="https://deltaeduturkey.com/wp-content/uploads/2024/04/biruni_university_imtiyaz_a08b7118c9-1-1.png" alt="جيليشم" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;">
+        </div>
+        <p style="color:white;font-weight:800;font-size:1rem;text-align:center;margin:0;padding:0;font-family:'Cairo',sans-serif;">جامعة جيليشم</p>
+        <p style="color:rgba(255,255,255,0.65);font-size:0.8rem;margin:0;padding:0;font-family:'Cairo',sans-serif;"><i class="fas fa-map-marker-alt" style="color:#ff7626;"></i> إسطنبول</p>
+      </div>
+      <div class="uni-card-body">
+        <div class="uni-tags"><span class="uni-tag">إدارة أعمال</span><span class="uni-tag">علوم حاسوب</span><span class="uni-tag">فنون</span><span class="uni-tag">اقتصاد</span></div>
+        <div class="uni-btns">
+          <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20الاستفسار%20عن%20جامعة%20جيليشم" class="uni-btn uni-btn-details" target="_blank"><i class="fas fa-info-circle"></i> التفاصيل</a>
+          <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20التسجيل%20في%20جامعة%20جيليشم" class="uni-btn uni-btn-register" target="_blank"><i class="fab fa-whatsapp"></i> سجّل الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="uni-card reveal">
+      <div style="background:linear-gradient(135deg,#1c174a 0%,#25205e 100%);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:190px;">
+        <div style="width:110px;height:110px;background:white;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:8px;box-shadow:0 4px 16px rgba(0,0,0,0.2);overflow:hidden;flex-shrink:0;">
+          <img src="https://deltaeduturkey.com/wp-content/uploads/2024/03/1-1.svg" alt="ايدن" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;">
+        </div>
+        <p style="color:white;font-weight:800;font-size:1rem;text-align:center;margin:0;padding:0;font-family:'Cairo',sans-serif;">جامعة ايدن</p>
+        <p style="color:rgba(255,255,255,0.65);font-size:0.8rem;margin:0;padding:0;font-family:'Cairo',sans-serif;"><i class="fas fa-map-marker-alt" style="color:#ff7626;"></i> إسطنبول</p>
+      </div>
+      <div class="uni-card-body">
+        <div class="uni-tags"><span class="uni-tag medical">طب بشري</span><span class="uni-tag">هندسة</span><span class="uni-tag">قانون</span><span class="uni-tag">اقتصاد</span></div>
+        <div class="uni-btns">
+          <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20الاستفسار%20عن%20جامعة%20ايدن" class="uni-btn uni-btn-details" target="_blank"><i class="fas fa-info-circle"></i> التفاصيل</a>
+          <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20التسجيل%20في%20جامعة%20ايدن" class="uni-btn uni-btn-register" target="_blank"><i class="fab fa-whatsapp"></i> سجّل الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="uni-card reveal">
+      <div style="background:linear-gradient(135deg,#1c174a 0%,#25205e 100%);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:190px;">
+        <div style="width:110px;height:110px;background:white;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:8px;box-shadow:0 4px 16px rgba(0,0,0,0.2);overflow:hidden;flex-shrink:0;">
+          <img src="https://deltaeduturkey.com/wp-content/uploads/2026/04/download-2.png" alt="أوكان" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;">
+        </div>
+        <p style="color:white;font-weight:800;font-size:1rem;text-align:center;margin:0;padding:0;font-family:'Cairo',sans-serif;">جامعة أوكان</p>
+        <p style="color:rgba(255,255,255,0.65);font-size:0.8rem;margin:0;padding:0;font-family:'Cairo',sans-serif;"><i class="fas fa-map-marker-alt" style="color:#ff7626;"></i> إسطنبول</p>
+      </div>
+      <div class="uni-card-body">
+        <div class="uni-tags"><span class="uni-tag">هندسة</span><span class="uni-tag">إدارة أعمال</span><span class="uni-tag">قانون</span><span class="uni-tag">طب بيطري</span></div>
+        <div class="uni-btns">
+          <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20الاستفسار%20عن%20جامعة%20أوكان" class="uni-btn uni-btn-details" target="_blank"><i class="fas fa-info-circle"></i> التفاصيل</a>
+          <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20التسجيل%20في%20جامعة%20أوكان" class="uni-btn uni-btn-register" target="_blank"><i class="fab fa-whatsapp"></i> سجّل الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="uni-card reveal">
+      <div style="background:linear-gradient(135deg,#1c174a 0%,#25205e 100%);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:190px;">
+        <div style="width:110px;height:110px;background:white;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:8px;box-shadow:0 4px 16px rgba(0,0,0,0.2);overflow:hidden;flex-shrink:0;">
+          <img src="https://deltaeduturkey.com/wp-content/uploads/2026/04/download.png" alt="نيشانتاشي" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;">
+        </div>
+        <p style="color:white;font-weight:800;font-size:1rem;text-align:center;margin:0;padding:0;font-family:'Cairo',sans-serif;">جامعة نيشانتاشي</p>
+        <p style="color:rgba(255,255,255,0.65);font-size:0.8rem;margin:0;padding:0;font-family:'Cairo',sans-serif;"><i class="fas fa-map-marker-alt" style="color:#ff7626;"></i> إسطنبول</p>
+      </div>
+      <div class="uni-card-body">
+        <div class="uni-tags"><span class="uni-tag">فنون وتصميم</span><span class="uni-tag">إدارة أعمال</span><span class="uni-tag">علوم حاسوب</span><span class="uni-tag">إعلام</span></div>
+        <div class="uni-btns">
+          <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20الاستفسار%20عن%20جامعة%20نيشانتاشي" class="uni-btn uni-btn-details" target="_blank"><i class="fas fa-info-circle"></i> التفاصيل</a>
+          <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20التسجيل%20في%20جامعة%20نيشانتاشي" class="uni-btn uni-btn-register" target="_blank"><i class="fab fa-whatsapp"></i> سجّل الآن</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div style="text-align:center;margin-top:40px;">
+    <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20معرفة%20جميع%20الجامعات%20المتاحة" class="nav-btn" target="_blank" style="display:inline-flex;padding:13px 32px;border-radius:50px;font-size:1rem;gap:10px;">
+      <i class="fas fa-list"></i> عرض جميع الجامعات
+    </a>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section id="steps">
+  <div class="text-center reveal" style="margin-bottom:60px;">
+    <div class="section-tag">كيف نعمل</div>
+    <h2 class="section-title" style="color:white;">خطواتك إلى <span>القبول الجامعي</span></h2>
+    <p class="section-sub">عملية سهلة وسريعة نتولى فيها كل التفاصيل نيابةً عنك</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-item reveal"><div class="step-circle" style="position:relative;"><span class="step-num">1</span><i class="fas fa-comments"></i></div><div class="step-content"><h3>تواصل معنا</h3><p>أخبرنا بتخصصك المطلوب ومؤهلاتك وسنرشدك فوراً</p></div></div>
+    <div class="step-item reveal"><div class="step-circle" style="position:relative;"><span class="step-num">2</span><i class="fas fa-search"></i></div><div class="step-content"><h3>اختيار الجامعة</h3><p>نقترح عليك أنسب الجامعات حسب تخصصك وميزانيتك</p></div></div>
+    <div class="step-item reveal"><div class="step-circle" style="position:relative;"><span class="step-num">3</span><i class="fas fa-file-alt"></i></div><div class="step-content"><h3>إرسال الوثائق</h3><p>نجهّز ملفك ونتولى تقديمه للجامعة بشكل احترافي</p></div></div>
+    <div class="step-item reveal"><div class="step-circle" style="position:relative;"><span class="step-num">4</span><i class="fas fa-envelope-open-text"></i></div><div class="step-content"><h3>خطاب القبول</h3><p>نتابع معك حتى وصول القبول الرسمي من الجامعة</p></div></div>
+    <div class="step-item reveal"><div class="step-circle" style="position:relative;border-color:var(--orange-light);background:var(--orange);"><span class="step-num" style="background:var(--navy);">5</span><i class="fas fa-graduation-cap" style="color:white;"></i></div><div class="step-content"><h3>ابدأ دراستك!</h3><p>نستقبلك في إسطنبول ونرافقك في أولى خطواتك</p></div></div>
+  </div>
+</section>
+
+<!-- WHY TURKEY -->
+<section id="why-turkey" style="background:var(--off-white);">
+  <div class="text-center reveal" style="margin-bottom:50px;">
+    <div class="section-tag">ليش تركيا؟</div>
+    <h2 class="section-title">تركيا — <span>القرار الذكي</span> 🇹🇷</h2>
+  </div>
+  <div style="max-width:900px;margin:0 auto;">
+    <div style="background:white;border-radius:20px;padding:40px 44px;box-shadow:0 8px 40px rgba(28,23,74,0.1);border-right:5px solid var(--orange);margin-bottom:40px;">
+      <div style="font-size:4rem;color:var(--orange);line-height:1;margin-bottom:16px;font-family:Georgia,serif;">"</div>
+      <p style="font-size:1.05rem;color:#333;line-height:2;margin-bottom:20px;font-family:'Cairo',sans-serif;">خليني أحكيلك بصراحة — تركيا مش بس وجهة دراسية، هي قرار ذكي بكل المقاييس.</p>
+      <p style="font-size:1.05rem;color:#333;line-height:2;margin-bottom:20px;font-family:'Cairo',sans-serif;">بلد إسلامي محافظ، قريب من ثقافتنا وقيمنا، بس بنفس الوقت مفتوح على العالم ويعلّم أبناءك كيف يتعاملوا مع مختلف الثقافات والجنسيات.</p>
+      <p style="font-size:1.05rem;color:#333;line-height:2;margin-bottom:20px;font-family:'Cairo',sans-serif;">التكلفة؟ أقل بكتير من دول الخليج وأوروبا — تعليم عالمي بسعر معقول. وإذا اشتقت لولدك، إسطنبول قريبة، الطيران متاح من كل مكان.</p>
+      <p style="font-size:1.05rem;color:#333;line-height:2;margin-bottom:24px;font-family:'Cairo',sans-serif;">وبخصوص الأمان — كتير منا سمع أشياء، بس الحقيقة إن الطلاب العرب محبوبين هناك، والناس طيبة ومرحّبة. أبناؤنا عاشوا تجربة رائعة وما حسوا بغربة.</p>
+      <p style="font-size:1.1rem;color:var(--navy);line-height:2;font-weight:800;font-family:'Cairo',sans-serif;">وإذا كنت طالب — لا تتردد! أحلى سنوات حياتك رح تكون حياتك الجامعية بتركيا. 🎓</p>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(28,23,74,0.08);">
+        <div style="width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--orange));display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:1.1rem;font-family:'Cairo',sans-serif;">م</div>
+        <div><div style="font-weight:800;color:var(--navy);font-family:'Cairo',sans-serif;">ملهم</div><div style="font-size:0.85rem;color:var(--gray-text);font-family:'Cairo',sans-serif;">المستشار التعليمي — دلتا التعليمية</div></div>
+      </div>
+    </div>
+    <div style="border-radius:20px;overflow:hidden;box-shadow:0 16px 50px rgba(28,23,74,0.18);position:relative;">
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+        <iframe src="https://www.youtube-nocookie.com/embed/RPGroEdt45U?rel=0&modestbranding=1&playsinline=1" title="تركيا — جولة سياحية" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen style="position:absolute;top:0;right:0;width:100%;height:100%;border:none;"></iframe>
+      </div>
+      <div style="position:absolute;top:16px;right:16px;background:var(--orange);color:white;padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:700;font-family:'Cairo',sans-serif;"><i class="fas fa-play-circle"></i> جولة في إسطنبول</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="text-center reveal" style="margin-bottom:50px;">
+    <div class="section-tag">أسئلة شائعة</div>
+    <h2 class="section-title">كل ما تريد <span>معرفته</span></h2>
+    <p class="section-sub">إجابات واضحة على أكثر الأسئلة التي يسألها الطلاب</p>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-card reveal"><div class="faq-q"><div class="faq-icon"><i class="fas fa-dollar-sign"></i></div><h3>كم تكلف الدراسة في تركيا؟</h3></div><p class="faq-a">تتراوح الرسوم الدراسية في الجامعات التركية الخاصة بين 3,000 و25,000 دولار سنوياً. وبحكم شراكتنا المباشرة مع الجامعات، نحصل لك على خصومات حصرية تصل إلى 50%.</p></div>
+    <div class="faq-card reveal"><div class="faq-q"><div class="faq-icon"><i class="fas fa-certificate"></i></div><h3>هل الشهادة معترف بها؟</h3></div><p class="faq-a">نعم، جميع الجامعات معتمدة من مجلس التعليم العالي التركي (YÖK) وشهاداتها معترف بها في الدول العربية وأوروبا.</p></div>
+    <div class="faq-card reveal"><div class="faq-q"><div class="faq-icon"><i class="fas fa-language"></i></div><h3>هل أحتاج لغة تركية؟</h3></div><p class="faq-a">لا بالضرورة! معظم الجامعات تقدم برامج باللغة الإنجليزية والتركية. للبرامج التركية تتوفر سنة تحضيرية لتعلم اللغة.</p></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="text-center reveal" style="margin-bottom:50px;">
+    <div class="section-tag">لماذا دلتا التعليمية؟</div>
+    <h2 class="section-title">نحن لسنا مجرد وسيط — <span>نحن شريكك</span></h2>
+    <p class="section-sub">نقدم خدمة متكاملة من أول استفسار حتى أول يوم دراسة</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal"><div class="why-icon"><i class="fas fa-user-tie"></i></div><h3>مستشار شخصي مخصص</h3><p>تتعامل مع مستشار واحد يتابع ملفك بالكامل ويجيب على كل استفساراتك</p></div>
+    <div class="why-card reveal"><div class="why-icon"><i class="fas fa-bolt"></i></div><h3>قبول سريع مضمون</h3><p>نتولى تقديم ملفك بشكل احترافي لضمان أسرع وقت للحصول على القبول الرسمي</p></div>
+    <div class="why-card reveal"><div class="why-icon"><i class="fas fa-tags"></i></div><h3>خصومات حصرية على الرسوم</h3><p>بحكم شراكتنا المباشرة مع الجامعات نحصل لك على أفضل الأسعار والمنح</p></div>
+    <div class="why-card reveal"><div class="why-icon"><i class="fas fa-file-signature"></i></div><h3>نتولى كل الأوراق</h3><p>من ترجمة المستندات إلى التقديم الجامعي وإجراءات التأشيرة — كل شيء معنا</p></div>
+    <div class="why-card reveal"><div class="why-icon"><i class="fas fa-plane-arrival"></i></div><h3>استقبال في إسطنبول</h3><p>نستقبلك في المطار ونساعدك في الإقامة والتسجيل وكل ما تحتاجه أول أيامك</p></div>
+    <div class="why-card reveal"><div class="why-icon"><i class="fas fa-comments"></i></div><h3>دعم عربي طوال السنة</h3><p>فريقنا ناطق بالعربية ومتاح دائماً للرد على استفساراتك حتى بعد التسجيل</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <h2>لا تضيّع الفرصة — التسجيل مفتوح الآن!</h2>
+  <p>انضم إلى مئات الطلاب العرب الذين حققوا حلمهم الدراسي في تركيا مع دلتا التعليمية</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/905451572433?text=مرحباً،%20أريد%20الاستفسار%20عن%20الدراسة%20في%20تركيا" class="btn-white" target="_blank"><i class="fab fa-whatsapp"></i> ابدأ الاستشارة المجانية</a>
+    <a href="tel:+905451572433" class="btn-outline-white"><i class="fas fa-phone"></i> اتصل بنا مباشرة</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="https://deltaeduturkey.com/wp-content/uploads/2026/04/delta-logo.webp" alt="دلتا التعليمية" style="height:44px;width:auto;object-fit:contain;">
+        <div class="footer-logo-text">دلتا <span>التعليمية</span></div>
+      </div>
+      <p>شريكك الموثوق للدراسة في تركيا. نساعد الطلاب العرب في الالتحاق بأفضل الجامعات التركية الخاصة بأسهل الطرق وأفضل الأسعار.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/905451572433" class="social-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/delta__education" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/share/1BK5R36uZV/" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul class="footer-links">
+        <li><a href="#why">لماذا دلتا؟</a></li>
+        <li><a href="#universities">الجامعات</a></li>
+        <li><a href="#steps">خطوات التسجيل</a></li>
+        <li><a href="https://wa.me/905451572433" target="_blank">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <div class="footer-contact">
+        <div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+905451572433">+90 545 157 2433</a></div>
+        <div class="contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/905451572433" target="_blank">واتساب مباشر</a></div>
+        <div class="contact-item"><i class="fas fa-globe"></i><a href="https://www.deltaeduturkey.com" target="_blank">deltaeduturkey.com</a></div>
+        <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>إسطنبول، تركيا</span></div>
+      </div>
+    </div>
+  </div>
+  <hr class="footer-divider">
+  <div class="footer-bottom">
+    <span>© 2026 دلتا التعليمية. جميع الحقوق محفوظة.</span>
+    <span>صُمِّم بـ ❤️ لخدمة الطلاب العرب | <a href="https://www.deltaeduturkey.com" target="_blank">deltaeduturkey.com</a></span>
+  </div>
+</footer>
+
+<script>
+window.sendToWhatsApp = function() {
+  var name = document.getElementById('f-name').value.trim();
+  var major = document.getElementById('f-major').value.trim();
+  if (!name || !major) { alert('يرجى تعبئة الاسم والتخصص قبل الإرسال'); return false; }
+  var msg = 'مرحباً،%20اسمي%20' + encodeURIComponent(name) + '%20وأريد%20الاستفسار%20عن%20تخصص%20' + encodeURIComponent(major) + '%20في%20الجامعات%20التركية';
+  window.open('https://wa.me/905451572433?text=' + msg, '_blank');
+  return false;
+};
+document.addEventListener('DOMContentLoaded', function() {
+  var btn = document.getElementById('wa-submit-btn');
+  if (btn) btn.addEventListener('click', function(e) { e.preventDefault(); window.sendToWhatsApp(); });
+  var n = document.getElementById('f-name');
+  var m = document.getElementById('f-major');
+  if (n) n.addEventListener('keydown', function(e) { if (e.key==='Enter') window.sendToWhatsApp(); });
+  if (m) m.addEventListener('keydown', function(e) { if (e.key==='Enter') window.sendToWhatsApp(); });
+});
+var obs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry, i) {
+    if (entry.isIntersecting) { setTimeout(function() { entry.target.classList.add('visible'); }, i*70); obs.unobserve(entry.target); }
+  });
+}, {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+</script>
+
+</div>
